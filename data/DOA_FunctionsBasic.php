@@ -22,6 +22,17 @@ class DOA_FunctionsBasic{
             return false;
         }
     }
+
+    public function sendEmail($destinatario, $asunto, $cuerpo){
+        $archivo_correo = __DIR__ . '/../services/CorrespondenceService.php';
+        if (file_exists($archivo_correo)) {
+            require_once $archivo_correo;
+            if (function_exists('enviarCorreoGmail')) {
+                return enviarCorreoGmail($destinatario, $asunto, $cuerpo);
+            }
+        }
+        return false;
+    }
 }
 
 

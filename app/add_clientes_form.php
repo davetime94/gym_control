@@ -40,7 +40,7 @@ $fecha_30_dias = date('Y-m-d', strtotime($fecha_actual . ' + 30 days'));
             <p>Registro de nuevo miembro al sistema</p>
         </div>
 
-        <form action="../funciones/añadir_usuario.php" method="POST">
+        <form action="../controladores/Controlador_AddMembers.php" method="POST">
             <div class="member-form-grid">
                 
                 <!-- Gym ID Selector (Oculto o Solo lectura si ya lo sabemos) -->

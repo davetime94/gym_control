@@ -5,10 +5,7 @@
 
 
 
-    //EN ESTE PHP SOLO SE BUSCAN LOS RESULTADOS DEL HUD, POR LO QUE PUEDEN PERMANECER AQUÍ, LA LÓGICA DONDE SE EXTRAEN LOS DATOS HA SIDO MOVIDA A MATRIX
-    // Filtros de búsqueda
-        $gym_filtro = isset($_GET['gym_id']) ? $_GET['gym_id'] : null;
-    $member_filtro = isset($_GET['member_id']) ? $_GET['member_id'] : null;
+
 
     // LÓGICA DE ESTADÍSTICAS (Resumen de Hoy)
     $hoy = date('Y-m-d');
@@ -79,17 +76,7 @@
                 </div>
             </div>
 
-            <!-- 🔍 FILTROS -->
-            <div class="card" style="margin-bottom: 20px;">
-                <form method="GET" style="display: flex; gap: 15px; align-items: flex-end;">
-                    <div style="flex: 1;">
-                        <label style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; display: block;">ID Miembro</label>
-                        <input type="number" name="member_id" placeholder="Ej: 102" value="<?php echo $member_filtro; ?>" style="width: 100%; padding: 10px; border-radius: 12px; border: 1px solid #e0e5f2; background: #f4f7fe;">
-                    </div>
-                    <button type="submit" class="btn-login" style="margin: 0; width: 140px; padding: 10px;">Consultar</button>
-                    <a href="access_logs.php" style="text-decoration: none; color: var(--text-muted); font-size: 0.8rem; padding-bottom: 10px;">Limpiar</a>
-                </form>
-            </div>
+
 
             <!-- 📊 TABLA DE ACCESOS -->
             <div class="card">
