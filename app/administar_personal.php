@@ -1,68 +1,4 @@
-<?php
-    require_once __DIR__ . '/../data/conn.php';
-    require_once __DIR__ . '/../data/matrix.php';
 
-    require_once __DIR__ . '/../data/security.php';
-    $mensaje = "";
-
-    // --- LÓGICA DE PROCESAMIENTO (Mantenida intacta) ---
-    if(isset($_POST['crear'])){
-        $gym_id = $_SESSION['gym_id'];
-        $nombre = $_POST['nombre'];
-        $email = $_POST['email'];
-        $password = $_POST['password'];
-        $rol = $_POST['rol'];
-        $status = 1;
-        $password_hash = password_hash($password, PASSWORD_DEFAULT);
-
-        try{
-            $stmt = $conn->prepare("INSERT INTO users_admin (gym_id, nombre, email, password, rol, status) VALUES (?, ?, ?, ?, ?, ?)");
-            $stmt->execute([$gym_id, $nombre, $email, $password_hash, $rol, $status]);
-
-            $log = $conn->prepare("INSERT INTO logs (quien, descripcion, user_id, gym_id, tipo) VALUES (?, ?, ?, ?, ?)");
-            $log->execute([$_SESSION['nombre'], "Creó usuario: $nombre ($rol)", $_SESSION['user_id'], $_SESSION['gym_id'], "USER_CREATE"]);
-            $mensaje = "✅ Usuario creado correctamente";
-        }catch(PDOException $e){
-            $mensaje = "Error: " . $e->getMessage();
-        }
-    }
-
-    if(isset($_POST['eliminar'])){
-        $id = $_POST['id'];
-        $stmt = $conn->prepare("DELETE FROM users_admin WHERE id = ? AND gym_id = ?");
-        $stmt->execute([$id, $_SESSION['gym_id']]);
-
-        $log = $conn->prepare("INSERT INTO logs (quien, descripcion, user_id, gym_id, tipo) VALUES (?, ?, ?, ?, ?)");
-        $log->execute([$_SESSION['nombre'], "Eliminó usuario ID: $id", $_SESSION['user_id'], $_SESSION['gym_id'], "USER_DELETE"]);
-        $mensaje = "🗑️ Usuario eliminado";
-    }
-
-    if(isset($_POST['editar'])){
-        $id = $_POST['id'];
-        $nombre = $_POST['nombre'];
-        $email = $_POST['email'];
-        $rol = $_POST['rol'];
-        $status = $_POST['status'];
-
-        try{
-        if(!empty($_POST['password'])){
-            $password_hash = password_hash($_POST['password'], PASSWORD_DEFAULT);
-            $stmt = $conn->prepare("UPDATE users_admin SET nombre=?, email=?, password=?, rol=?, status=? WHERE id=? AND gym_id=?");
-            $stmt->execute([$nombre, $email, $password_hash, $rol, $status, $id, $_SESSION['gym_id']]);
-        }else{
-            $stmt = $conn->prepare("UPDATE users_admin SET nombre=?, email=?, rol=?, status=? WHERE id=? AND gym_id=?");
-            $stmt->execute([$nombre, $email, $rol, $status, $id, $_SESSION['gym_id']]);
-        }} catch(PDOException $e){
-            $mensaje="Error: " . $e ->getMessage();
-        }
-
-        $log = $conn->prepare("INSERT INTO logs (quien, descripcion, user_id, gym_id, tipo) VALUES (?, ?, ?, ?, ?)");
-        $log->execute([$_SESSION['nombre'], "Editó usuario ID: $id", $_SESSION['user_id'], $_SESSION['gym_id'], "USER_UPDATE"]);
-        $mensaje = "✏️ Usuario actualizado";
-    }
-
-
-?>
 
 <!DOCTYPE html>
 <html lang="es">
@@ -74,7 +10,11 @@
 </head>
 <body>
 
-<?php include("../components/navbar.php"); ?>
+<?php 
+include("../components/navbar.php"); 
+$mensaje = $_SESSION['mensaje'] ?? "";
+unset($_SESSION['mensaje']);
+?>
 
 <main>
     <aside>
@@ -105,7 +45,7 @@
                             <h3>Registrar nuevo colaborador</h3>
                         </div>
                         <div>
-                            <form method="POST" class="form-inline">
+                            <form method="POST" action="../controladores/Controlador_AdministrarPersonal.php" class="form-inline">
                                 <input type="text" name="nombre" placeholder="Nombre completo" required style="flex: 2;">
                                 <input type="email" name="email" placeholder="Correo electrónico" required style="flex: 2;">
                                 <input type="text" name="password" placeholder="Contraseña temporal" required style="flex: 1;">
@@ -138,7 +78,7 @@
                                 while($row = $stmt_personal->fetch(PDO::FETCH_ASSOC)):
                                 ?>
                                 <tr>
-                                    <form id="form-user-<?php echo $row['id']; ?>" method="POST"></form>
+                                    <form id="form-user-<?php echo $row['id']; ?>" method="POST" action="../controladores/Controlador_AdministrarPersonal.php"></form>
                                     <input type="hidden" form="form-user-<?php echo $row['id']; ?>" name="id" value="<?php echo $row['id']; ?>">
                                     
                                     <td style="font-weight: 700; color: var(--text-muted);">#<?php echo $row['id']; ?></td>

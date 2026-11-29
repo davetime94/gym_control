@@ -4,8 +4,7 @@ use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 
-// Requerir archivos de PHPMailer (Ajusta la ruta si las tienes dentro de una carpeta específica)
-// require 'vendor/autoload.php'; // Usa esta línea si instalaste por Composer
+
 require 'PHPMailer/src/Exception.php';
 require 'PHPMailer/src/PHPMailer.php';
 require 'PHPMailer/src/SMTP.php';
