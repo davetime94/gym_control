@@ -12,8 +12,8 @@
 
 <?php 
 include("../components/navbar.php"); 
-$mensaje = $_SESSION['mensaje'] ?? "";
-unset($_SESSION['mensaje']);
+$mensaje = "";
+
 ?>
 
 <main>

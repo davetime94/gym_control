@@ -1,13 +1,13 @@
 <?php
 
-class DOA_Functions{
+class DOA_FunctionsBasic{
     private $conn;
 
     public function __construct(PDO $db_connection){
-        $this->conn = $db_connection;
+        $this -> conn = $db_connection;
     }
 
-    public function insertLog($quien, $descripcion, $user_id, $gym_id, $tipo_log = "USER_CREATE"){
+        public function insertLog($quien, $descripcion, $user_id, $gym_id, $tipo_log){
         try {
             $stmt = $this->conn->prepare("INSERT INTO logs (quien, descripcion, user_id, gym_id, tipo) VALUES (?, ?, ?, ?, ?)");
             return $stmt->execute([
@@ -23,5 +23,6 @@ class DOA_Functions{
         }
     }
 }
+
 
 ?>

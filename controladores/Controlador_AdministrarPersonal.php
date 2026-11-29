@@ -15,7 +15,8 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 //IMPLEMENTAR FUNCIONES
-$DOA_Functions = new DOA_Functions($conn);
+$DOA_FunctionsUsers = new DOA_FunctionsUsers($conn);
+$DOA_FunctionsBasic = new DOA_FunctionsBasic($conn);
 
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
@@ -32,19 +33,32 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $password_hash = password_hash($password, PASSWORD_DEFAULT);
     $mensaje_crear = "Creó usuario: $nombre ($rol)";
 
-    if (isset($_POST['crear'])) {
-        try {
-            $stmt = $conn->prepare("INSERT INTO users_admin (gym_id, nombre, email, password, rol, status) VALUES (?, ?, ?, ?, ?, ?)");
-            $stmt->execute([$gym_id, $nombre, $email, $password_hash, $rol, $status]);  
-            
-            $tipo_log="USER_CREATE";
-            $descripcion="Se añadió un nuevo usuario al team de equipo de trabajo -" . " " . $id . " " .  $nombre .  " " . $rol; 
-            
-            $DOA_Functions->insertLog($quien, $descripcion, $user_id, $gym_id, $tipo_log);
 
-            $_SESSION['mensaje'] = "✅ Usuario creado correctamente";
-        } catch (PDOException $e) {
-            $_SESSION['mensaje'] = "Error al crear usuario: " . $e->getMessage();
+
+    if (isset($_POST['crear'])) {
+
+        if($_SESSION['rol']=='Manager'){
+
+        
+            try {
+                // AÑADIR USERADMIN
+                $DOA_FunctionsUsers->CreateUserAdmin($gym_id, $nombre, $email, $password_hash, $rol, $status);
+                
+                // VARIABLES PARA LOGS Y FUNCION
+                $tipo_log = "USER_CREATE";
+                $descripcion = "Se añadió un nuevo usuario al equipo de trabajo: $nombre ($rol)"; 
+                $DOA_FunctionsBasic->insertLog($quien, $descripcion, $user_id, $gym_id, $tipo_log);
+
+                // Mensaje en sesión para mostrar tras la redirección
+                $_SESSION['mensaje'] = "✅ Usuario creado correctamente";
+
+            } catch (PDOException $e) {
+                $_SESSION['mensaje'] = "Error al crear usuario: " . $e->getMessage();
+            }
+
+        }else{
+            die("No tienes permisos para acceder a esta página");
+            exit();
         }
 
         header("Location: ../app/administar_personal.php");
@@ -61,10 +75,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $_SESSION['mensaje'] = "⚠️ No puedes eliminarte a ti mismo";
         } else {
             try {
-                $stmt = $conn->prepare("DELETE FROM users_admin WHERE id = ? AND gym_id = ?");
-                $stmt->execute([$id, $_SESSION['gym_id']]);
+                $DOA_FunctionsUsers->DeleteUserAdmin($id, $gym_id);
+                $DOA_FunctionsBasic->insertLog($quien, "Eliminó usuario ID: $id", $user_id, $gym_id, "USER_DELETE");
 
-                $DOA_Functions->insertLog($quien, "Eliminó usuario ID: $id", $user_id, $gym_id, "USER_DELETE");
                 $_SESSION['mensaje'] = "🗑️ Usuario eliminado correctamente";
             } catch (PDOException $e) {
                 $_SESSION['mensaje'] = "Error: " . $e->getMessage();
@@ -88,16 +101,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $_SESSION['mensaje'] = "⚠️ No puedes editarte a ti mismo desde este panel";
         } else {
             try {
-                if (!empty($_POST['password'])) {
-                    $password_hash = password_hash($_POST['password'], PASSWORD_DEFAULT);
-                    $stmt = $conn->prepare("UPDATE users_admin SET nombre=?, email=?, password=?, rol=?, status=? WHERE id=? AND gym_id=?");
-                    $stmt->execute([$nombre, $email, $password_hash, $rol, $status, $id, $_SESSION['gym_id']]);
-                } else {
-                    $stmt = $conn->prepare("UPDATE users_admin SET nombre=?, email=?, rol=?, status=? WHERE id=? AND gym_id=?");
-                    $stmt->execute([$nombre, $email, $rol, $status, $id, $_SESSION['gym_id']]);
-                }
+                $password = !empty($_POST['password']) ? $_POST['password'] : null;
+                $DOA_FunctionsUsers->UpdateUserAdmin($id, $_SESSION['gym_id'], $nombre, $email, $rol, $status, $password);
 
-                $DOA_Functions->insertLog($quien, "Editó usuario ID: $id", $user_id, $gym_id, "USER_UPDATE");
+                $DOA_FunctionsBasic->insertLog($quien, "Editó usuario ID: $id", $user_id, $gym_id, "USER_UPDATE");
                 $_SESSION['mensaje'] = "✏️ Usuario actualizado correctamente";
             } catch (PDOException $e) {
                 $_SESSION['mensaje'] = "Error: " . $e->getMessage();
