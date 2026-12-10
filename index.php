@@ -1,9 +1,9 @@
 <?php
-include("data/conn.php");
+include("private/data/conn.php");
 
-require 'PHPMailer-master/src/Exception.php';
-require 'PHPMailer-master/src/PHPMailer.php';
-require 'PHPMailer-master/src/SMTP.php';
+require 'private/PHPMailer-master/src/Exception.php';
+require 'private/PHPMailer-master/src/PHPMailer.php';
+require 'private/PHPMailer-master/src/SMTP.php';
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
@@ -12,9 +12,9 @@ $mensaje="";
 
 if (isset($_SESSION['user_id'])) {
     if (isset($_SESSION['rol']) && $_SESSION['rol'] === 'Owner') {
-        header("Location: app/manager.php");
+        header("Location: public/app/manager.php");
     } else {
-        header("Location: app/clientes.php");
+        header("Location: public/app/clientes.php");
     }
     exit();
 }
@@ -248,9 +248,9 @@ $mail->send();
 
 
         if (isset($user['rol']) && $user['rol'] === 'Owner') {
-            header("Location: app/manager.php");
+            header("Location: public/app/manager.php");
         } else {
-            header("Location: app/clientes.php");
+            header("Location: public/app/clientes.php");
         }
         exit();
 
@@ -329,9 +329,9 @@ $mail->send();
             </form>
 
             <div class="footer-links">
-                <a href="app/forgot_password.php">¿Olvidaste tu contraseña?</a>
-                <a href="app/soporte.php">Contactar soporte técnico</a>
-                <a href="app/crear_cuenta.php">Crear cuenta</a>
+                <a href="public/app/forgot_password.php">¿Olvidaste tu contraseña?</a>
+                <a href="public/app/soporte.php">Contactar soporte técnico</a>
+                <a href="public/app/crear_cuenta.php">Crear cuenta</a>
             </div>
 
         </div>

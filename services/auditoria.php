@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . '/../data/conn.php';
-require_once __DIR__ . '/../data/security.php';
+
+include_once("../private/data/conn.php");
 
 $gym_id = $_SESSION['gym_id'] ?? 0;
 
@@ -30,6 +30,6 @@ if ($gym_id > 0) {
     $conn->commit();
 }
 
-header("Location: ../app/clientes.php");
+header("Location: ../public/app/clientes.php");
 exit;
 ?>

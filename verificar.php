@@ -6,13 +6,13 @@ use PHPMailer\PHPMailer\Exception;
 
 // Requerir archivos de PHPMailer (Ajusta la ruta si las tienes dentro de una carpeta específica)
 // require 'vendor/autoload.php'; // Usa esta línea si instalaste por Composer
-require 'PHPMailer/src/Exception.php';
-require 'PHPMailer/src/PHPMailer.php';
-require 'PHPMailer/src/SMTP.php';
+require 'private/PHPMailer/src/Exception.php';
+require 'private/PHPMailer/src/PHPMailer.php';
+require 'private/PHPMailer/src/SMTP.php';
 
 session_start();
-require_once __DIR__ . '/config.php';
-include("conn.php");
+require_once __DIR__ . '/private/data/config.php';
+include("private/data/conn.php");
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nombre = trim($_POST['nombre']);
@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Validar contraseñas
     if ($pass1 !== $pass2) {
-        header("Location: app/crear_cuenta.php?error=Las contraseñas no coinciden");
+        header("Location: public/app/crear_cuenta.php?error=Las contraseñas no coinciden");
         exit();
     }
 
@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $checkEmail = $conn->prepare("SELECT id FROM users_admin WHERE email = ?");
         $checkEmail->execute([$email]);
         if ($checkEmail->fetch()) {
-            header("Location: app/crear_cuenta.php?error=Este correo electrónico ya está registrado.");
+            header("Location: public/app/crear_cuenta.php?error=Este correo electrónico ya está registrado.");
             exit();
         }
 
@@ -78,7 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
         } catch (Exception $e) {
             // Si el correo falla, lo devolvemos con error para no dejarlo trabado en una pantalla vacía
-            header("Location: app/crear_cuenta.php?error=No se pudo enviar el correo de verificación. Por favor revisa tu cuenta.");
+            header("Location: public/app/crear_cuenta.php?error=No se pudo enviar el correo de verificación. Por favor revisa tu cuenta.");
             exit();
         }
 
@@ -96,10 +96,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit();
 
     } catch (PDOException $e) {
-        header("Location: app/crear_cuenta.php?error=Error en el servidor: " . $e->getMessage());
+        header("Location: public/app/crear_cuenta.php?error=Error en el servidor: " . $e->getMessage());
         exit();
     }
 } else {
-    header("Location: app/crear_cuenta.php");
+    header("Location: public/app/crear_cuenta.php");
     exit();
 }
