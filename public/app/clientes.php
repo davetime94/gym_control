@@ -41,27 +41,31 @@ if($_SESSION['rol']=='Owner'){
                 <h1>Mis clientes</h1> 
             </div>
 
-            <div style="display: flex;flex-direction: row; max-width: fit-content; gap: 5px; "> 
+            <div style="display: flex; flex-direction: row; gap:10px;"> 
             
                 <div class="card">
                     <?php include ("../components/clientes_cards_status.php"); ?>
                 </div>
 
                 
-                <div class="card" style="height: fit-content;flex-direction:column; ">
+                <div class="card">
                     <?php include("../components/simple_renovar_pago.php"); ?>
                 </div>
 
-                <div class="card" style="height: fit-content; ">
-                    <?php include("../components/editarclientes.php"); ?>
-                </div>
-
-                
             </div>
 
             <div>
-                <?php include("../components/tabla_de_clientes.php"); ?>
+
+                <div>
+                    <?php include("../components/tabla_de_clientes.php"); ?>
+                </div>
+
+                <div>
+                    <?php include("../components/tabla_pagos.php"); ?>
+                </div>
             </div>
+
+
         </div>
 
     <?php endif; ?>

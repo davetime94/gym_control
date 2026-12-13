@@ -1,37 +1,11 @@
 <div style="max-height: 800px; overflow-y: auto; width: 100%;" class="content_information">
 
-    <!-- 🔍 SECCIÓN DE FILTROS -->
-    <div style="margin-bottom:25px; display:flex; gap:12px; flex-wrap:wrap; align-items: center; padding: 10px;">
-        <input type="text" id="buscador" placeholder="Buscar por nombre o email...">
 
-        <select id="filtroStatus">
-            <option value="">Estatus: Todos</option>
-            <option value="Activa">Activa</option>
-            <option value="Vencida">Vencida</option>
-            <option value="Cancelada">Cancelada</option>
-        </select>
-
-        <input type="number" id="filtroGym" placeholder="Gym ID" style="width:100px;">
-
-        <div style="display: flex; gap: 5px; align-items: center;">
-            <small style="color: var(--text-muted);">Desde:</small>
-            <input type="date" id="fechaDesde">
-        </div>
-        
-        <div style="display: flex; gap: 5px; align-items: center;">
-            <small style="color: var(--text-muted);">Hasta:</small>
-            <input type="date" id="fechaHasta">
-        </div>
-
-        <button onclick="limpiarFiltros()" class="btn-search" style="width: auto; padding: 10px 20px; margin-top:0;">
-            Limpiar Filtros
-        </button>
-
-        <span id="contador" style="margin-left:auto; color: var(--text-main); font-weight:700; font-size: 0.9rem;"></span>
-    </div>
 
     <!-- 📊 TABLA DE MIEMBROS -->
-    <div class="card" style="width: 100%; overflow-x: auto;">
+    <div class="card" style="width: 100%; overflow-x: auto; flex-direction: column;">
+            <h2 style="color: var(--text-main)">Tabla de miembros</h2>
+
         <table id="tablaMiembros">
             <thead>
                 <tr>

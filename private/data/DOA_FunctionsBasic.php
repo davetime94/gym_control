@@ -1,5 +1,7 @@
 <?php
 
+$gym_id = $_SESSION['gym_id'];
+
 class DOA_FunctionsBasic{
     private $conn;
 
@@ -7,7 +9,7 @@ class DOA_FunctionsBasic{
         $this -> conn = $db_connection;
     }
 
-        public function insertLog($quien, $descripcion, $user_id, $gym_id, $tipo_log){
+    public function insertLog($quien, $descripcion, $user_id, $gym_id, $tipo_log){
         try {
             $stmt = $this->conn->prepare("INSERT INTO logs (quien, descripcion, user_id, gym_id, tipo) VALUES (?, ?, ?, ?, ?)");
             return $stmt->execute([
@@ -33,6 +35,20 @@ class DOA_FunctionsBasic{
             return $mailService->enviarCorreo($destinatario, $asunto, $cuerpo);
         }
         return false;
+    }
+
+    public function verPagos($gym_id){
+        $stmt=$this->conn->prepare("SELECT 
+        pagos.id, pagos.created_at, pagos.gym_id, pagos.member_id, pagos.ticket, pagos.monto, pagos.concepto, pagos.created_at,
+        members.nombre_completo, members.status_licencia
+        from pagos right join members
+        on pagos.member_id = members.id  where pagos.gym_id = ? order by pagos.created_at desc
+        ;");
+
+        $stmt->execute([$gym_id]);
+        $ResultPagos = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        return $ResultPagos;
+        
     }
 }
 

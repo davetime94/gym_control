@@ -1,11 +1,22 @@
 <?php 
 require_once __DIR__ . '/config.php';
-require_once __DIR__ . '/../PHPMailer-master/src/Exception.php';
-require_once __DIR__ . '/../PHPMailer-master/src/PHPMailer.php';
-require_once __DIR__ . '/../PHPMailer-master/src/SMTP.php';
+require_once __DIR__ . '/../PHPMailer/src/Exception.php';
+require_once __DIR__ . '/../PHPMailer/src/PHPMailer.php';
+require_once __DIR__ . '/../PHPMailer/src/SMTP.php';
+
+require_once __DIR__ . '/../../private/PHPMailer/src/Exception.php';
+require_once __DIR__ . '/../../private/PHPMailer/src/PHPMailer.php';
+require_once __DIR__ . '/../../private/PHPMailer/src/SMTP.php';
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
+
+
+
+
+
+
+
 
 class FunctionsMail {
     private $conn;
@@ -17,6 +28,8 @@ class FunctionsMail {
   
     private function configurarMailer() {
         $mail = new PHPMailer(true);
+        $mail->CharSet = 'UTF-8';
+        $mail->Encoding = 'base64';
         $mail->isSMTP();
         $mail->Host       = defined('SMTP_HOST') ? SMTP_HOST : 'smtp.gmail.com';
         $mail->SMTPAuth   = true;

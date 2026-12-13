@@ -1,13 +1,18 @@
 <?php
 require_once __DIR__ . '/../../private/data/conn.php';
 require_once __DIR__ . '/../../private/data/security.php';
+require_once __DIR__ . '/../../private/data/DOA_FunctionsBasic.php';
 
 // 1. OBTENCIÓN DE DATOS PARA FILTROS
+
+
 $buscar = $_GET['buscar'] ?? '';
 $fecha_inicio = $_GET['fecha_inicio'] ?? '';
 $fecha_fin = $_GET['fecha_fin'] ?? '';
 $monto_min = $_GET['monto_min'] ?? '';
 $monto_max = $_GET['monto_max'] ?? '';
+
+
 
 $query = "SELECT p.*, m.nombre_completo 
           FROM pagos p

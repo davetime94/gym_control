@@ -1,11 +1,11 @@
 <?php 
-require_once __DIR__ . '/../../private/data/conn.php';
-require_once __DIR__ . '/../../private/data/security.php';
+
+include('../../private/controladores/Controlador_RenovarPago.php');
 ?>
 
-<h2>Renovar pago</h2> <br>
 
-<form method='post' action='../../private/controladores/Controlador_RenovarPago.php' style='flex-direction: column; '>
+<form method='post'  style='flex-direction: column; '>
+    <h2>Renovar pago</h2> <br>
     <div class="card" style="flex-direction: column;">
         <label>Ingresa ID de miembro</label><br>
 

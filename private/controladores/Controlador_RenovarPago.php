@@ -53,9 +53,9 @@ $stmt_activityfeed->execute([
 
 //extraer resultado de pagos
 
-header("location: ../../public/app/dashboard_pagos.php");
 
 echo "<script>alert('Se registró el pago correctamente! ✅');</script>";
+
 
 
 

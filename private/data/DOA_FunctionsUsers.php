@@ -30,6 +30,14 @@ class DOA_FunctionsUsers{
         }
     }
 
+    public function UpdateUserAdminPassword($password_hash, $id){
+        $stmt = $this->conn->prepare("UPDATE users_admin SET password = ? WHERE id = ?");
+        $stmt->execute([ $password_hash, $id]);
+        $PasswordUpdated_result = $stmt;
+        return $PasswordUpdated_result;
+        exit();
+    }
+
    
     public function UpdateUserAdmin($id, $gym_id, $nombre, $email, $rol, $status, $password = null){
         try {
