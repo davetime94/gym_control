@@ -50,9 +50,7 @@ $pagina_actual = basename($_SERVER['PHP_SELF']);
             <hr>
             <p class="menu-category">Soporte Técnico</p>
 
-            <a href="soporte.php" class="menu-item <?php echo ($pagina_actual == 'soporte.php') ? 'active' : ''; ?>">
-                Tickets & soporte
-            </a>
+
   
             <a href="logs.php" class="menu-item <?php echo ($pagina_actual == 'logs.php') ? 'active' : ''; ?>">
                 Activity Feed

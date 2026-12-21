@@ -1,6 +1,5 @@
 <?php
 
-$gym_id = $_SESSION['gym_id'];
 
 class DOA_FunctionsBasic{
     private $conn;
@@ -30,8 +29,8 @@ class DOA_FunctionsBasic{
      */
     public function sendEmail($destinatario, $asunto, $cuerpo){
         require_once __DIR__ . '/FunctionsMail.php';
-        if (class_exists('MailServices')) {
-            $mailService = new MailServices($this->conn);
+        if (class_exists('FunctionsMail')) {
+            $mailService = new FunctionsMail($this->conn);
             return $mailService->enviarCorreo($destinatario, $asunto, $cuerpo);
         }
         return false;

@@ -76,6 +76,14 @@ class DOA_FunctionsUsers{
     }
 
 
+    public function GetUserAdminByEmail_Phone($email, $telefono){
+        $stmt = $this->conn->prepare("SELECT * FROM users_admin WHERE email = ? AND telefono = ?");
+        $stmt->execute([$email, $telefono]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+    
+
+
 
     public function GetUsersByGym($gym_id){
         try {

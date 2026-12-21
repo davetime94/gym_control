@@ -1,4 +1,4 @@
-<?php include("../../private/controladores/ControladorSettings.php"); ?>
+<?php include_once("../../private/controladores/ControladorSettings.php"); ?>
 
 
 <!DOCTYPE html>

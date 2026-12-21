@@ -166,7 +166,7 @@ $hoy =  Date('Y-m-d');
             </a>
         </div>
 
-        <a href="../../private/controladores/ControladorLogout.php" class="logout-btn">
+        <a href="../../ControladorLogout.php" class="logout-btn">
 
             <svg width="20" height="20" fill="none"
                 stroke="currentColor"

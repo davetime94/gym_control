@@ -2,11 +2,6 @@
 
 require_once('private/controladores/Controlador_Login.php');
 
-
-
-$mensaje="";
-
-
 ?>
 <!DOCTYPE html>
 <html lang="es">

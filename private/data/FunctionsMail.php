@@ -20,6 +20,7 @@ use PHPMailer\PHPMailer\Exception;
 
 class FunctionsMail {
     private $conn;
+    private $lastError = '';
 
     public function __construct(?PDO $db_connection = null) {
         $this->conn = $db_connection;
@@ -31,35 +32,60 @@ class FunctionsMail {
         $mail->CharSet = 'UTF-8';
         $mail->Encoding = 'base64';
         $mail->isSMTP();
-        $mail->Host       = defined('SMTP_HOST') ? SMTP_HOST : 'smtp.gmail.com';
+        $mail->Host       = SMTP_HOST ;
         $mail->SMTPAuth   = true;
-        $mail->Username   = defined('SMTP_USER') ? SMTP_USER : ($_ENV['MAIL_USERNAME'] ?? '');
-        $mail->Password   = defined('SMTP_PASS') ? SMTP_PASS : ($_ENV['MAIL_PASSWORD'] ?? '');
+        $mail->Username   = SMTP_USER;
+        $mail->Password   = SMTP_PASS ;
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
-        $mail->Port       = defined('SMTP_PORT') ? SMTP_PORT : 465;
+        $mail->Port       = SMTP_PORT ;
         $mail->CharSet    = 'UTF-8';
 
-        $fromEmail = defined('SMTP_FROM_EMAIL') ? SMTP_FROM_EMAIL : $mail->Username;
-        $fromName  = defined('SMTP_FROM_NAME') ? SMTP_FROM_NAME : 'Gym Management';
+        $fromEmail = SMTP_FROM_EMAIL ;
+        $fromName  =  SMTP_FROM_NAME ;
         $mail->setFrom($fromEmail, $fromName);
         $mail->isHTML(true);
 
         return $mail;
     }
 
-   
+    public function getLastError() {
+        return $this->lastError;
+    }
+
     public function enviarCorreo($destinatario, $asunto, $cuerpo) {
+        $this->lastError = '';
+
+        if (!filter_var($destinatario, FILTER_VALIDATE_EMAIL)) {
+            $this->lastError = 'Destinatario de correo invalido.';
+            error_log('Error SMTP: ' . $this->lastError);
+            return false;
+        }
+
+        if (SMTP_USER === '' || SMTP_PASS === '') {
+            $this->lastError = 'SMTP_USER o SMTP_PASS no estan configurados.';
+            error_log('Error SMTP: ' . $this->lastError);
+            return false;
+        }
+
         try {
             $mail = $this->configurarMailer();
             $mail->addAddress($destinatario);
             $mail->Subject = $asunto;
             $mail->Body    = $cuerpo;
 
-            return $mail->send();
+            if ($mail->send()) {
+                return true;
+            }
+
+            $this->lastError = $mail->ErrorInfo;
         } catch (Exception $e) {
-            error_log("Error en MailServices::enviarCorreo: " . $e->getMessage());
-            return false;
+            $this->lastError = $e->getMessage();
+        } catch (\Throwable $e) {
+            $this->lastError = $e->getMessage();
         }
+
+        error_log('Error SMTP al enviar a ' . $destinatario . ': ' . $this->lastError);
+        return false;
     }
 }
 ?>

@@ -640,7 +640,7 @@ $icono_status = "";
             const seconds = String(now.getSeconds()).padStart(2, '0');
             const clockEl = document.getElementById('clock');
             if(clockEl) {
-                clockEl.textContent = `${hours}:${minutes}:${seconds}`;
+                clockEl.textContent = `${hours}:${minutes}:${8uklseconds}`;
             }
         }
         setInterval(updateClock, 1000);

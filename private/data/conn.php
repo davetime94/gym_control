@@ -25,10 +25,10 @@ if (session_status() === PHP_SESSION_NONE) {
 
 // 2. Conexión segura y optimizada con PDO
 try {
-    $db_host = "localhost";
-    $db_name = "gym3";
-    $db_user = "root";
-    $db_pass = "";
+    $db_host = DB_HOST ;
+    $db_name = DB_NAME ;
+    $db_user = DB_USER;
+    $db_pass = DB_PASS;
     $db_charset = "utf8mb4";
 
     $dsn = "mysql:host={$db_host};dbname={$db_name};charset={$db_charset}";
